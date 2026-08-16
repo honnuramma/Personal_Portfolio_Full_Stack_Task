@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Admin Dashboard</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+
+    <h1>Admin Dashboard</h1>
+
+    <nav>
+  <a href="index.html">Portfolio</a>
+
+  <button id="logout-button">
+    Logout
+  </button>
+</nav>
+
+  </header>
+
+
+  <!-- =========================
+       ADD PROJECT
+  ========================== -->
+
+  <section>
+
+    <h2>Add New Project</h2>
+
+    <form id="project-form">
+
+      <input
+        type="text"
+        id="title"
+        placeholder="Project Title"
+        required
+      >
+
+      <textarea
+        id="description"
+        placeholder="Project Description"
+        required
+      ></textarea>
+
+      <input
+        type="text"
+        id="technologies"
+        placeholder="Technologies (HTML, CSS, JavaScript)"
+        required
+      >
+
+      <input
+        type="url"
+        id="github"
+        placeholder="GitHub URL"
+      >
+
+      <input
+        type="url"
+        id="demo"
+        placeholder="Live Demo URL"
+      >
+
+      <button type="submit">
+        Add Project
+      </button>
+
+    </form>
+
+    <p id="project-message"></p>
+
+  </section>
+
+  <section>
+
+    <h2>Manage Projects</h2>
+
+    <div id="admin-projects-container">
+      <!-- Projects will appear here -->
+    </div>
+
+  </section>
+
+<script>
+  // Check if admin is logged in
+  if (sessionStorage.getItem("adminLoggedIn") !== "true") {
+    window.location.href = "login.html";
+  }
+</script>
+  <script src="admin.js"></script>
+  
+
+</body>
+
+</html>
